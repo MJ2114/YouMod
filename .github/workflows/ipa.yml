@@ -204,7 +204,13 @@ jobs:
             icon_arg="-k custom_icon.png"
           fi
           cyan -i youtube.ipa -o stage.ipa -uwef *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} $icon_arg
-          
+      
+      - name: Install iOS toolchain
+        run: |
+          mkdir -p "${{ github.workspace }}/theos/toolchain"
+          curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz \
+            | tar -xJf - -C "${{ github.workspace }}/theos/toolchain"    
+      
       - name: Check Mach-O header room (compact if needed)
         env:
           THEOS: ${{ github.workspace }}/theos
