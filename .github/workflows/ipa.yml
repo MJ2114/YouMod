@@ -207,9 +207,11 @@ jobs:
       
       - name: Install iOS toolchain
         run: |
-          mkdir -p "${{ github.workspace }}/theos/toolchain"
+          mkdir -p "${{ github.workspace }}/theos/toolchain" "${{ github.workspace }}/theos/sdks"
           curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz \
-            | tar -xJf - -C "${{ github.workspace }}/theos/toolchain"    
+            | tar -xJf - -C "${{ github.workspace }}/theos/toolchain"
+          curl -fsSL https://github.com/theos/sdks/releases/latest/download/iPhoneOS16.5.sdk.tar.xz \
+            | tar -xJf - -C "${{ github.workspace }}/theos/sdks"    
       
       - name: Check Mach-O header room (compact if needed)
         env:
