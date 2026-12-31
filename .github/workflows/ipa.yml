@@ -206,6 +206,8 @@ jobs:
           cyan -i youtube.ipa -o stage.ipa -uwef *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} $icon_arg
           
       - name: Check Mach-O header room (compact if needed)
+        env:
+          THEOS: ${{ github.workspace }}/theos
         run: |
           python3 YouMod/tools/machohdr.py check \
             ytextracted/Payload/YouTube.app/YouTube \
